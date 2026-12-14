@@ -66,7 +66,7 @@ const exportRows = overview.data && [
       {/* top cards */}
       <AsyncPanel state={overview} height="h-28">
         {(d) => (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <StatCard
               icon={<Tsales className="h-5 w-5 text-primary" />}
               iconBgColor="bg-pink-50"

@@ -32,29 +32,35 @@ interface SalesOverviewHeaderProps {
 export function SalesOverviewHeader({ selectedPeriod, onPeriodChange, exportRows }: SalesOverviewHeaderProps) {
   const label = periodLabel(selectedPeriod)
 
-  return (
-    <div className="flex items-center justify-between">
-      <div>
-        <h1 className="text-xl font-semibold">Sales Overview</h1>
-        <p className="text-sm text-gray-500">Analyze your revenue, volume, and performance trends.</p>
-      </div>
-      <div className="flex gap-3">
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={<Button variant="secondary" className="gap-2 border border-[#E6BDB9] text-black-500" />}
-          >
-            <Icon />
-            {label}
-            <ChevronDown className="h-4 w-4" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {SALES_PERIODS.map((p) => (
-              <DropdownMenuItem key={p.key} onClick={() => onPeriodChange(p.key)}>
-                {p.label}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+ return (
+  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="min-w-0">
+      <h1 className="text-lg font-semibold sm:text-xl">Sales Overview</h1>
+      <p className="text-sm text-gray-500">Analyze your revenue, volume, and performance trends.</p>
+    </div>
+
+    <div className="flex w-full items-center gap-3 sm:w-auto">
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="secondary"
+              className="min-w-0 flex-1 justify-between gap-2 border border-[#E6BDB9] text-black-500 sm:flex-none sm:justify-center"
+            />
+          }
+        >
+          <Icon />
+          <span className="truncate">{label}</span>
+          <ChevronDown className="h-4 w-4 shrink-0" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          {SALES_PERIODS.map((p) => (
+            <DropdownMenuItem key={p.key} onClick={() => onPeriodChange(p.key)}>
+              {p.label}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
         <ExportButton
           filename={`sales-overview-${selectedPeriod}`}
           title={`Sales Overview Report - ${label}`}

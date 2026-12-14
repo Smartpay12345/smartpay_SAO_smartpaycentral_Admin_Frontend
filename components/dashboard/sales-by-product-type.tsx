@@ -15,16 +15,16 @@ interface SalesByProductTypeProps {
 }
 
 export function SalesByProductType({ data }: SalesByProductTypeProps) {
-const total = data.reduce((sum, d) => sum + (Number(d.value) || 0), 0)
-const dominant = total > 0
-  ? data.reduce((max, d) => (d.value > max.value ? d : max), data[0])
-  : null
-const dominantPct = dominant ? Math.round((dominant.value / total) * 100) : 0
+  const total = data.reduce((sum, d) => sum + (Number(d.value) || 0), 0)
+  const dominant = total > 0
+    ? data.reduce((max, d) => (d.value > max.value ? d : max), data[0])
+    : null
+  const dominantPct = dominant ? Math.round((dominant.value / total) * 100) : 0
 
   return (
     <div className="rounded-xl border bg-white p-4">
       <h2 className="mb-4 font-medium">Sales by Product Type</h2>
-      <div className="flex items-center gap-6">
+      <div className="flex flex-col items-center gap-6 sm:flex-row">
         <div className="relative h-[140px] w-[140px] shrink-0">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -53,14 +53,14 @@ const dominantPct = dominant ? Math.round((dominant.value / total) * 100) : 0
           )}
         </div>
 
-        <ul className="flex-1 space-y-3">
+        <ul className="w-full min-w-0 space-y-3 sm:flex-1">
           {data.map((item) => (
-            <li key={item.name} className="flex items-center justify-between text-sm">
-              <span className="flex items-center gap-2 text-gray-600">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
+            <li key={item.name} className="flex items-center justify-between gap-3 text-sm">
+              <span className="flex min-w-0 items-center gap-2 text-gray-600">
+                <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
                 {item.fullName}
               </span>
-              <span className="font-medium">{formatCurrencyCompact(item.value)}</span>
+              <span className="shrink-0 whitespace-nowrap font-medium">{formatCurrencyCompact(item.value)}</span>
             </li>
           ))}
         </ul>
