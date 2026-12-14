@@ -88,3 +88,19 @@ export const formatDayLabel = (isoDay: string) => { // "6th September, 2026"
   const { y, m, d } = parseIso(isoDay)
   return `${ordinal(d)} ${MONTHS[m - 1]}, ${y}`
 }
+
+export function formatAlertTime(iso: string, now = new Date()) { // "10 mins ago", "Yesterday, 14:30"
+  const then = new Date(iso)
+  const min = Math.floor(Math.max(0, now.getTime() - then.getTime()) / 60000)
+  if (min < 1) return 'Just now'
+  if (min < 60) return `${min} ${min === 1 ? 'min' : 'mins'} ago`
+  if (min < 24 * 60) {
+    const h = Math.floor(min / 60)
+    return `${h} ${h === 1 ? 'hour' : 'hours'} ago`
+  }
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(then)
+  const yesterday = shiftDay(toIso(lagosParts(now)), -1)
+  return toIso(lagosParts(then)) === yesterday ? `Yesterday, ${clock}` : `${formatJoined(iso)}, ${clock}`
+}

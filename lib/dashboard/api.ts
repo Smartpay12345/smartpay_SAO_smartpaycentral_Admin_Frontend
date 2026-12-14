@@ -1,5 +1,6 @@
 import { authedPost } from '@/lib/auth/store'
 import {RevenueSummary, CashbackBreakdown, PeriodFilter,} from './types'
+import { PeriodInfo } from './types'
 
 type Change = number | null // null -> show "-", never 0%
 
@@ -8,6 +9,7 @@ export interface SummaryResponse {
   transactions: { count: number; change_percent: Change }
   litres_sold: { litres: number; lpg_kg: number; change_percent: Change }
   gross_profit: { amount: number; change_percent: Change }
+  period: PeriodInfo
 }
 export interface ChartResponse {
   points: { start: string; label: string; deposit: number; cashback: number }[]

@@ -36,7 +36,7 @@ function CustomTooltip({ active, payload, label }: any) {
   )
 }
 
-// The parent must be `relative` and have a height; this fills it exactly.
+
 export function RevenueOverviewChart({ data }: RevenueOverviewChartProps) {
   return (
     <div className="absolute inset-0">

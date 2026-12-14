@@ -40,7 +40,7 @@ export function ConfirmModal({
   headerLabel,
   icon,
   stackButtons = false,
-  showBrandFooter = false,            // new, optional
+  showBrandFooter = false,            
 }: ConfirmModalProps) {
 
   const [pending, setPending] = useState(false)

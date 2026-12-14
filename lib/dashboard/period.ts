@@ -29,6 +29,9 @@ export const PERIOD_CHOICES: { label: string; key: StandardPeriodKey }[] = [
   { label: 'Last Month', key: 'last_month' },
   { label: 'This Year', key: 'this_year' },
   { label: 'All Time', key: 'all_time' },
+  { label: 'Yesterday', key: 'yesterday' },
+  { label: 'Last 7 Days', key: 'last_7_days' },
+  { label: 'Last 30 Days', key: 'last_30_days' },
 ]
 
 export type Quarter = 1 | 2 | 3 | 4

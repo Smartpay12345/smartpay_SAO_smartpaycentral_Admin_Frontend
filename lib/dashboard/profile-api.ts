@@ -1,12 +1,18 @@
-// lib/dashboard/profile-api.ts
-import { authedPost } from '@/lib/auth/store'
-import type { AdminProfile, ProfileChanges } from './profile-types'
-import type { PhotoSlot } from './manager-types'
+import { call } from './call'
 
-const call = <T>(endpoint: string, body: object = {}) => authedPost<T>(`sao-admin-${endpoint}`, body)
+export interface AdminProfile {
+  id: string
+  full_name: string
+  email: string
+  phone: string | null
+  avatar_url: string | null
+  role: string
+  role_label: string
+  status: string
+  last_sign_in_at: string | null
+  created_at: string
+}
 
 export const profileApi = {
-  get: () => call<{ profile: AdminProfile }>('profile'),
-  update: (changes: ProfileChanges) => call<{ profile: AdminProfile }>('profile-update', changes),
-  photoUpload: (content_type: string, size: number) => call<PhotoSlot>('profile-photo-upload', { content_type, size }),
+  get: () => call<{ profile: AdminProfile }>('profile', {}),
 }

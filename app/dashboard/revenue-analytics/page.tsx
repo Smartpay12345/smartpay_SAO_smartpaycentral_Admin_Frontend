@@ -4,7 +4,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ChevronDown } from 'lucide-react'
-import { Dm, Wallet, ArrowUp, ArrowDown, TotalCash, Giftbox, Iconpetrol, RedD, Tank, Fire } from '@/components/icons'
+import { Dm, Wallet, ArrowUp, ArrowDown, TotalCash, Giftbox, Iconpetrol, RedD, Tank, Fire, Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -14,15 +14,17 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { RevenueStatCard } from '@/components/dashboard/revenue-stat-card'
 import { StatsCardsGrid } from '@/components/dashboard/StatsCardsGrid'
-import { AsyncPanel } from '@/lib/dashboard/async-panel' // use the same import as your Sales Overview page
+import { FilterDropdown } from '@/components/dashboard/filter-dropdown'
+import { AsyncPanel } from '@/lib/dashboard/async-panel'
 import { useEndpoint } from '@/hooks/use-endpoint'
 import { revenueSummary, cashbackBreakdown } from '@/lib/dashboard/api'
-
+import { useAuth } from '@/lib/auth/store'
+import { PERIOD_CHOICES, type StandardPeriodKey } from '@/lib/dashboard/period'
 import { comparisonLabel, formatChange } from '@/lib/dashboard/format'
 import { formatCurrencyFull } from '@/lib/utils/format'
 import type { PeriodFilter, PeriodInfo, ProductCode } from '@/lib/dashboard/types'
 
-const CARDS_FILTER: PeriodFilter = { period: 'this_week' }
+
 
 const BREAKDOWN_PERIODS = [
   { label: 'Today', key: 'today', text: 'today' },
@@ -61,35 +63,51 @@ function gridTrend(change: number | null, key: PeriodInfo['key']) {
 }
 
 export default function RevenueAnalyticsPage() {
+  const { admin, status } = useAuth()
+  const ready = status === 'authenticated' && !admin?.must_change_password
+
+  // cards row: its own period (the backend default is this_week)
+  const [periodKey, setPeriodKey] = useState<StandardPeriodKey>('this_week')
+  const periodLabel = PERIOD_CHOICES.find((p) => p.key === periodKey)?.label ?? ''
+  const cardsFilter: PeriodFilter = { period: periodKey }
+  const summary = useEndpoint('revenue-summary', cardsFilter, () => revenueSummary(cardsFilter), {
+    keepPrevious: false,
+    enabled: ready,
+  })
+
+  // breakdown strip: its own period
   const [breakdownKey, setBreakdownKey] = useState<(typeof BREAKDOWN_PERIODS)[number]['key']>('today')
   const breakdownPeriod = BREAKDOWN_PERIODS.find((p) => p.key === breakdownKey) ?? BREAKDOWN_PERIODS[0]
-
-const summary = useEndpoint('revenue-summary', CARDS_FILTER, () => revenueSummary(CARDS_FILTER))
-
-const breakdownFilter: PeriodFilter = { period: breakdownKey }   // built from the dropdown's current value
-const breakdown = useEndpoint(
-  'cashback-breakdown',
-  breakdownFilter,
-  () => cashbackBreakdown(breakdownFilter),
-  { keepPrevious: false },
-)
-
+  const breakdownFilter: PeriodFilter = { period: breakdownKey }
+  const breakdown = useEndpoint('cashback-breakdown', breakdownFilter, () => cashbackBreakdown(breakdownFilter), {
+    keepPrevious: false,
+    enabled: ready,
+  })
   return (
     <div className="flex min-h-full flex-col gap-4 rounded-lg border bg-white p-4 lg:h-full lg:overflow-hidden">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-semibold">Revenue Analytics</h1>
           <p className="text-sm text-gray-500">Track your incoming revenue and overall financial health.</p>
         </div>
-        <div className="flex gap-3">
-          <Link href="/dashboard">
-            <Button variant="secondary">
+        <div className="flex flex-wrap items-center gap-3">
+          <FilterDropdown
+            icon={<Icon />}
+            options={PERIOD_CHOICES.map((p) => p.label)}
+            value={periodLabel}
+            onChange={(label) => {
+              const next = PERIOD_CHOICES.find((p) => p.label === label)
+              if (next) setPeriodKey(next.key)
+            }}
+          />
+          <Link href="/dashboard" className="flex-1 sm:flex-none">
+            <Button variant="secondary" className="w-full sm:w-auto">
               <ArrowLeft className="mr-2 h-4 w-4 text-[#CD0102]" />
               Back
             </Button>
           </Link>
-          <Link href="/dashboard/settlement">
-            <Button>View Settlement</Button>
+          <Link href="/dashboard/settlement" className="flex-1 sm:flex-none">
+            <Button className="w-full sm:w-auto">View Settlement</Button>
           </Link>
         </div>
       </div>

@@ -18,8 +18,6 @@ interface UserOption {
 
 const USER_OPTIONS: UserOption[] = [
   { id: "creator", name: "User 1", role: "Creator", avatar: "/images/creator.svg", enabled: true },
-  { id: "sub-admin", name: "User 2", role: "Sub Admin", avatar: "/images/sub.svg", enabled: false },
-  { id: "support", name: "User 3", role: "Support", avatar: "/images/support.svg", enabled: false },
 ];
 
 export default function HeroSection() {
@@ -47,7 +45,7 @@ export default function HeroSection() {
   if (signedIn) return <RedirectScreen />;
 
   return (
-    <main className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#1a0505]">
+    <main className="relative flex h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[#1a0505]">
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70" />
      <div className="absolute -bottom-20 -left-20 h-[198px] w-[198px] rounded-full bg-[#E50019]/20 pointer-events-none" />
 
@@ -70,7 +68,8 @@ export default function HeroSection() {
           {/* Central User Picker Content */}
           <div className="flex flex-col items-center gap-10 text-center mx-auto ">
             <div className="flex flex-col items-center gap-4">
-                 <Image src="/logo.svg" alt="SAO Petrol" width={60} height={60}  className=""/>
+                 {/* <Image src="/logo.svg" alt="SAO Petrol" width={60} height={60}  className=""/> */}
+                 <Image src="/logo.svg" alt="SAO Petrol" width={80} height={80} className="h-16 w-16 sm:h-20 sm:w-20" />
 
             <div className="space-y-2">
               <h1 className="text-2xl font-bold text-white sm:text-3xl">Who&apos;s using SAO fuel pay?</h1>
@@ -80,21 +79,17 @@ export default function HeroSection() {
             </div>
 
             </div>
-         
-          <div className="grid grid-cols-3 gap-4 sm:grid-cols-3 sm:gap-5">
-  {USER_OPTIONS.map((user) => (
+<div className="flex justify-center">
+  {USER_OPTIONS.filter((user) => user.enabled).map((user) => (
     <button
       key={user.id}
       onClick={() => handleSelectUser(user)}
-      className="flex w-full flex-col items-center gap-4 rounded-2xl bg-[#282A2D] p-4 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 sm:w-36 sm:p-5"
+      className="flex w-40 flex-col items-center gap-3 rounded-2xl bg-[#282A2D] p-5 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 sm:w-48 sm:gap-4 sm:p-6"
     >
-      <span className="text-xs font-medium text-white/80">{user.name}</span>
-      <span className="h-14 w-14 overflow-hidden rounded-full bg-white/10 sm:h-16 sm:w-16">
-        <Image src={user.avatar} alt={user.name} width={64} height={64} className="h-full w-full object-cover" />
+      <span className="h-20 w-20 overflow-hidden rounded-full bg-white/10 sm:h-24 sm:w-24">
+        <Image src={user.avatar} alt={user.role} width={96} height={96} className="h-full w-full object-cover" />
       </span>
-   <span className="text-[11px] text-white/50">
-  {user.role}{!user.enabled && " · Coming soon"}
-</span>
+      <span className="text-xs font-medium text-white/70 sm:text-sm">{user.role}</span>
     </button>
   ))}
 </div>
@@ -138,11 +133,11 @@ export default function HeroSection() {
         </div>
       )}
 
-      {!isLoginModalOpen && (
-        <div className="relative z-10 pb-6 pt-16 text-center">
-          <p className="text-[11px] font-medium text-white/40">Powered by Smartpay Product studio</p>
-        </div>
-      )}
+   {!isLoginModalOpen && (
+  <div className="absolute inset-x-0 bottom-0 z-10 pb-6 text-center">
+    <p className="text-[11px] font-medium text-white/40">Powered by Smartpay Product studio</p>
+  </div>
+)}
 
       <AuthFlowModal
         open={isLoginModalOpen}

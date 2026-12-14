@@ -16,7 +16,7 @@ export function LogoutModal({ open, onOpenChange }: LogoutModalProps) {
    const router = useRouter()
 
 async function handleLogout() {
-   await logout() // clears tokens even if the request fails
+   await logout()
     toast.success('Logged out successfully')
     router.replace('/')
 }

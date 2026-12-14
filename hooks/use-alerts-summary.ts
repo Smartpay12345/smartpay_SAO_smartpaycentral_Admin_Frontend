@@ -1,7 +1,8 @@
-// hooks/use-alerts-summary.ts (sidebar badge)
 'use client'
-import { useEndpoint } from './use-endpoint'
-import { alertsApi, ALERT_KEYS } from '@/lib/dashboard/alerts-api'
 
-export const useAlertsSummary = () =>
-  useEndpoint(ALERT_KEYS.summary, {}, () => alertsApi.summary(), { refetchInterval: 60_000 })
+import { useEndpoint } from '@/hooks/use-endpoint'
+import { alertsApi } from '@/lib/dashboard/alerts-api'
+
+export function useAlertsSummary(enabled = true) {
+  return useEndpoint('alerts-summary', null, () => alertsApi.summary(), { refetchInterval: 60_000, enabled })
+}

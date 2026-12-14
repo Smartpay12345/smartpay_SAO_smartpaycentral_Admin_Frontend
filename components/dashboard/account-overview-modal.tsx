@@ -8,11 +8,11 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Mail, Phone, X, LogOut } from 'lucide-react'
 import { LogoutModal } from '@/app/dashboard/logout-modal'
 
-interface AccountUser {
+export interface AccountUser {
   name: string
   role: string
   email: string
-  phone: string
+  phone?: string | null
   avatarUrl?: string
 }
 
@@ -28,7 +28,7 @@ export function AccountOverviewModal({ open, onOpenChange, user }: AccountOvervi
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="!max-w-[90vw] gap-0 overflow-hidden p-0 sm:!max-w-md">
+        <DialogContent className="!max-w-[90vw] gap-0 overflow-hidden p-0 sm:!max-w-md" showCloseButton={false}>
           <div className="flex items-center justify-between border-b bg-red-50 p-5 py-3">
             <h2 className="text-lg font-semibold">Overview</h2>
             <button onClick={() => onOpenChange(false)}>
@@ -64,13 +64,15 @@ export function AccountOverviewModal({ open, onOpenChange, user }: AccountOvervi
                     {user.email}
                   </div>
                 </div>
-                <div className="flex flex-1 items-center gap-2">
-                  <Phone className="h-4 w-4 text-blue-400" />
-                  <div className="text-sm">
-                    <p className="text-[10px] font-semibold text-gray-400">Phone Number</p>
-                    {user.phone}
+                {user.phone && (
+                  <div className="flex flex-1 items-center gap-2">
+                    <Phone className="h-4 w-4 text-blue-400" />
+                    <div className="text-sm">
+                      <p className="text-[10px] font-semibold text-gray-400">Phone Number</p>
+                      {user.phone}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </div>

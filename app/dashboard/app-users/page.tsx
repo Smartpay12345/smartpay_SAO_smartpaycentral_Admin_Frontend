@@ -1,9 +1,10 @@
 // app/dashboard/app-users/page.tsx
 'use client'
+//Megaphone
 
 import { useState, useRef } from 'react'
-import Link from 'next/link'
-import { Search, BarChart3, Megaphone, Download, Loader2 } from 'lucide-react'
+// import Link from 'next/link'
+import { Search, BarChart3, Download, Loader2 } from 'lucide-react'
 import { AppUserStats } from '@/components/dashboard/app-users/app-user-stats'
 import { DetailHeaderTabs, type DetailView } from '@/components/dashboard/app-users/detail-header-tabs'
 import {
@@ -336,12 +337,12 @@ export default function AppUsersPage() {
           >
             <BarChart3 className="h-4 w-4" /> App Stat
           </button>
-          <Link
+          {/* <Link
             href="/dashboard/app-users/broadcast"
             className="flex items-center gap-2 rounded-lg bg-green-600 px-3 py-2 text-sm font-medium text-white hover:bg-green-700"
           >
             <Megaphone className="h-4 w-4" /> In App Broadcast
-          </Link>
+          </Link> */}
           <button
             onClick={handleExport}
             disabled={isExporting || exportRows.length === 0}

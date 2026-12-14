@@ -41,7 +41,7 @@ export function FiltersDialog({ fields, value, onApply }: FiltersDialogProps) {
 
   return (
     <>
-      <Button type="button" variant="outline" onClick={openDialog} className="gap-2">
+      <Button type="button" variant="destructive" onClick={openDialog} className="gap-2">
         <Icon />
         Filters
         {activeCount > 0 && (
@@ -95,7 +95,7 @@ export function FiltersDialog({ fields, value, onApply }: FiltersDialogProps) {
           </div>
 
           <div className="flex justify-end gap-2 border-t bg-red-50/40 px-5 py-3">
-            <Button type="button" variant="outline" onClick={reset}>Reset</Button>
+            <Button type="button" variant="destructive" onClick={reset}>Reset</Button>
             <Button type="button" onClick={apply}>Apply</Button>
           </div>
         </DialogContent>
