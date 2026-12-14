@@ -11,11 +11,11 @@ import { AsyncPanel } from '@/lib/dashboard/async-panel'
 import { CheckCheck } from 'lucide-react'
 import { useInfiniteEndpoint } from '@/hooks/use-endpoint'
 import { toFormError } from '@/lib/auth/api'
-import { alertsApi } from '@/lib/dashboard/alerts-api'
+import { AlertPriority, alertsApi } from '@/lib/dashboard/alerts-api'
 import { toAlert } from '@/lib/dashboard/alerts-mappers'
 import type { AlertActionTarget, AlertTab, ApiAlert } from '@/lib/dashboard/alerts-types'
 
-const PRIORITIES: Record<string, string | undefined> = {
+const PRIORITIES: Record<string, AlertPriority | undefined> = {
   'All Priorities': undefined,
   High: 'high',
   Medium: 'medium',

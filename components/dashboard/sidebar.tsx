@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { X, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { Setting, Activity, Transaction, Bell, House, Person, Tanker, Sales, Inventory } from '@/components/icons'
+import { Transaction, Bell, House, Person, Tanker, Sales, Inventory } from '@/components/icons'
 import { SidebarNavItem } from './sidebar-nav-item'
 import { useSidebar } from './sidebar-context'
 import { AccountOverviewModal, type AccountUser } from './account-overview-modal'
@@ -29,7 +29,7 @@ const mainMenu = [
 ]
 
 const systemMenu = [
-  { href: '/dashboard/alerts', label: 'Alerts & Notifications', icon: Bell, badge: 5 },
+  { href: '/dashboard/alerts', label: 'Alerts & Notifications', icon: Bell,},
   // { href: '/dashboard/activity-logs', label: 'Activity Logs', icon: Activity },
   // { href: '/dashboard/settings', label: 'Settings', icon: Setting },
 ]
